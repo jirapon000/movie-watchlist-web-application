@@ -25,4 +25,25 @@ Follow these steps to run the application locally on your machine:
 ### 1. Clone the repository
 ```bash
 git clone [https://github.com/](https://github.com/)<YOUR-GITHUB-USERNAME>/movie-watchlist-web-application.git
-cd movie-watchlist
+cd movie-watchlist-web-application
+```
+
+### 2. Create and activate a virtual environment
+#### macOS / Linux
+python3 -m venv venv
+source venv/bin/activate
+
+#### Windows
+python -m venv venv
+venv\Scripts\activate
+
+### 3. Install Django
+pip install django
+
+### 4. Apply Database Migrations
+python manage.py makemigrations
+python manage.py migrate
+
+### 3. Start the Development Server
+python manage.py runserver
+Open your browser and visit: [http://127.0.0.1:8000/](http://127.0.0.1:8000/)
