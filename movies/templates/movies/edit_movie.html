@@ -1,0 +1,38 @@
+{% extends "movies/base.html" %}
+
+{% block content %}
+  <h2>Edit Movie: {{ movie.title }}</h2>
+
+  <form method="POST">
+    {% csrf_token %}
+
+    <div>
+      <label>Title *</label><br>
+      <input type="text" name="title" value="{{ movie.title }}" required style="width: 300px;">
+    </div><br>
+
+    <div>
+      <label>Genre</label><br>
+      <input type="text" name="genre" value="{{ movie.genre|default:'' }}" style="width: 300px;">
+    </div><br>
+
+    <div>
+      <label>Release Year</label><br>
+      <input type="number" name="release_year" value="{{ movie.release_year|default:'' }}" style="width: 150px;">
+    </div><br>
+
+    <div>
+      <label>Personal Rating (1–5)</label><br>
+      <input type="number" name="personal_rating" min="1" max="5" value="{{ movie.personal_rating|default:'' }}" style="width: 80px;">
+    </div><br>
+
+    <div>
+      <label>
+        <input type="checkbox" name="watched" {% if movie.watched %}checked{% endif %}> Watched
+      </label>
+    </div><br>
+
+    <button type="submit">Save Changes</button>
+    <a href="{% url 'home' %}" style="margin-left: 10px;">Cancel</a>
+  </form>
+{% endblock %}

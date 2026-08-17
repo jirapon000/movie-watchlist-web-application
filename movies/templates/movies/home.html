@@ -1,0 +1,84 @@
+{% extends "movies/base.html" %}
+
+{% block content %}
+  <!-- Add Movie Form -->
+  <h2>Add a Movie</h2>
+  <form method="POST" style="margin-bottom: 30px;">
+    {% csrf_token %}
+    <div>
+      <label>Title *</label><br>
+      <input type="text" name="title" required style="width: 300px;">
+    </div><br>
+
+    <div>
+      <label>Genre</label><br>
+      <input type="text" name="genre" placeholder="e.g., Sci-Fi, Drama" style="width: 300px;">
+    </div><br>
+
+    <div>
+      <label>Release Year</label><br>
+      <input type="number" name="release_year" placeholder="e.g., 2026" style="width: 150px;">
+    </div><br>
+
+    <div>
+      <label>Personal Rating (1–5)</label><br>
+      <input type="number" name="personal_rating" min="1" max="5" placeholder="1-5" style="width: 80px;">
+    </div><br>
+
+    <div>
+      <label>
+        <input type="checkbox" name="watched"> Watched
+      </label>
+    </div><br>
+
+    <button type="submit">Add Movie</button>
+  </form>
+
+  <hr>
+
+  <!-- Watchlist Table -->
+  <h2>Watchlist</h2>
+  <table border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse;">
+    <thead style="background-color: #f2f2f2;">
+      <tr>
+        <th>Title</th>
+        <th>Genre</th>
+        <th>Year</th>
+        <th>Rating</th>
+        <th>Status</th>
+        <th>Date Added</th> <!-- Added Header -->
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for movie in movies %}
+        <tr>
+          <td><strong>{{ movie.title }}</strong></td>
+          <td>{{ movie.genre|default:"—" }}</td>
+          <td>{{ movie.release_year|default:"—" }}</td>
+          <td>{{ movie.personal_rating|default:"—" }}/5</td>
+          <td>
+            {% if movie.watched %}
+              <span style="color: green; font-weight: bold;">Watched</span>
+            {% else %}
+              <span style="color: orange; font-weight: bold;">Unwatched</span>
+            {% endif %}
+          </td>
+          <!-- Formatted Date Output -->
+          <td>{{ movie.date_added|date:"M d, Y" }}</td>
+          <td>
+            <a href="{% url 'toggle_watched' movie.id %}">
+              {% if movie.watched %}Mark Unwatched{% else %}Mark Watched{% endif %}
+            </a> |
+            <a href="{% url 'edit_movie' movie.id %}">Edit</a> |
+            <a href="{% url 'delete_movie' movie.id %}" onclick="return confirm('Delete this movie?');">Delete</a>
+          </td>
+        </tr>
+      {% empty %}
+        <tr>
+          <td colspan="7" style="text-align: center;">No movies found.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
