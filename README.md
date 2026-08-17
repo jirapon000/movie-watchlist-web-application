@@ -42,6 +42,7 @@ pip install django
 
 ### 4. Apply Database Migrations
 python manage.py makemigrations
+
 python manage.py migrate
 
 ### 5. Start the Development Server
