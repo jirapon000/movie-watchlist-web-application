@@ -44,6 +44,7 @@ pip install django
 python manage.py makemigrations
 python manage.py migrate
 
-### 3. Start the Development Server
+### 5. Start the Development Server
 python manage.py runserver
+
 Open your browser and visit: [http://127.0.0.1:8000/](http://127.0.0.1:8000/)
